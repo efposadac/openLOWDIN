@@ -20,7 +20,7 @@ CONTROL
 	CInumberOfStates = 1	
 	CIdiagonalizationMethod = "JADAMILU"
 	CIselectiveMethod = "ASCI"
-	CISCIPT2Correction = True
+	CISCIPT2Correction = False
 	CISCICoreSpace = 20
 	CISCITargetSpace = 100
 	CISCITargetGrowthFactor = 2

@@ -947,7 +947,7 @@ contains
     !! work only with non-zero conf
     nonzero = 0
     do a = 1, SCICoreSpaceSize  
-      if ( confCore(1)%values(1,a) == -1_1 .or. abs(coefficientCore(a)) <= 1E-10 ) exit
+      if ( confCore(1)%values(1,a) == -1_1 .or. abs(coefficientCore(a)) <= 1E-12 ) exit
       nonzero = nonzero + 1
     enddo
 
@@ -1048,7 +1048,7 @@ contains
             !! Amplitude estimation A_b = H_ab C_a / ( H_bb - E_ref )
             CIenergy = CIenergy / ( diagEnergy - oldEnergy + shift)
 
-            if ( abs(CIenergy) > 1.0E-8 ) then
+            if ( abs(CIenergy) > 1.0E-16 ) then
 
               !! calculate the sign factor for canonical order of the configuration
               factor1i = CISCI_getPairOrbitalsPhase ( spi, orbA(spi), orbB(spi), occA(spi), occB(spi) ) 
@@ -1090,7 +1090,7 @@ contains
                 !! Amplitude estimation A_b = H_ab C_a / ( H_bb - E_ref )
                 CIenergy = CIenergy / ( diagEnergy - oldEnergy + shift)
 
-                if ( abs(CIenergy) > 1.0E-8 ) then
+                if ( abs(CIenergy) > 1.0E-16 ) then
                   !! calculate the sign factor for canonical order of the configuration
                   factor2i = CISCI_getPairOrbitalsPhase ( spi, orbA(spi), orbB(spi), occA(spi), occB(spi) ) 
                   CIenergy = CIenergy * factor2i
@@ -1141,7 +1141,7 @@ contains
                   !! Amplitude estimation A_b = H_ab C_a / ( H_bb - E_ref )
                   CIenergy = CIenergy / ( diagEnergy - oldEnergy + shift)
 
-                  if ( abs(CIenergy) > 1.0E-8 ) then
+                  if ( abs(CIenergy) > 1.0E-16 ) then
                     !! calculate the sign factor for canonical order of the configuration
                     factor1i = CISCI_getPairOrbitalsPhase ( spi, orbA(spi), orbB(spi), occA(spi), occB(spi) )
                     factor2j = CISCI_getPairOrbitalsPhase ( spj, orbA(spj), orbB(spj), occA(spj), occB(spj) )
