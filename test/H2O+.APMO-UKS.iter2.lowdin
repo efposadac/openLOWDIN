@@ -2,10 +2,10 @@ SYSTEM_DESCRIPTION='Molecula de H2O'
 GEOMETRY
 	e-[O]   6-31G     0.000000      0.000000     -0.066575 addParticles=-1 multiplicity=2
 	e-[H]   6-31G     0.000000      0.754175      0.528381
-	e-[H]   6-31G     0.000000     -0.754174      0.528382
+	e-[H]   6-31G     0.000001     -0.754174      0.528382
 	O        dirac     0.000000      0.000000     -0.066575
 	H_1	Nakai-3-sp     0.000000      0.754175      0.528381	
-	H_1   Nakai-3-sp     0.000000     -0.754174      0.528382  
+	H_1   Nakai-3-sp     0.000001     -0.754174      0.528382  
 END GEOMETRY
 TASKS
 	method = "UKS"
@@ -23,5 +23,5 @@ CONTROL
 	scfNonelectronicMaxIterations=50
 	integralStorage="MEMORY"
 	gridStorage="MEMORY"
-	integralThreshold = 1e-16
+	integralThreshold = 1e-18
 END CONTROL

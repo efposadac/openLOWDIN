@@ -8,13 +8,13 @@ def setReferenceValues():
     refValues = {
 "HF energy" : [-75.887006413366,1E-6],
 "Iterations" : [23,20],
-}                       
+}
     return refValues
 
 def getTestValues(testValues,testName):
     testValues["HF energy"] = test.getSCFTotalEnergy(testName)
     testValues["Iterations"] = test.getSCFiterations(testName)
-    return 
+    return
 
 if __name__ == '__main__':
     testName = sys.argv[0][:-3]

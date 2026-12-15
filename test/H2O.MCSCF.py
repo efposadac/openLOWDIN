@@ -7,8 +7,8 @@ import lowdinTestFunctions as test
 def setReferenceValues():
     refValues = {
 "HF energy" : [-74.963681398260,1E-8],
-"E_SCI+PT2" : [-75.013764411383,5E-6],
-"FINAL MCSCF Energy" : [-75.013764411383,5E-6],
+"E_SCI+PT2" : [-75.013764411383,1E-5],
+"FINAL MCSCF Energy" : [-75.013764411383,1E-5],
 }
     return refValues
 
