@@ -85,6 +85,7 @@ module CONTROL_
     logical :: HARTREE_PRODUCT_GUESS
     logical :: READ_COEFFICIENTS
     logical :: READ_FCHK
+    logical :: READ_NATURAL_ORBITALS
     logical :: WRITE_COEFFICIENTS_IN_BINARY
     logical :: READ_EIGENVALUES
     logical :: READ_EIGENVALUES_IN_BINARY
@@ -186,10 +187,11 @@ module CONTROL_
     !! CI
     !!
     character(20) :: CONFIGURATION_INTERACTION_LEVEL
-    integer :: NUMBER_OF_CI_STATES
+    character(20) :: CI_SELECTIVE_METHOD
+    integer :: CI_NUMBER_OF_STATES
     character(20) :: CI_DIAGONALIZATION_METHOD
     character(20) :: CI_PRINT_EIGENVECTORS_FORMAT
-    character(20) :: CI_DIAGONAL_DRESSED_SHIFT
+    character(20) :: CI_DRESSING_SHIFT
     real(8) :: CI_PRINT_THRESHOLD
     integer :: CI_STATES_TO_PRINT
     integer :: CI_ACTIVE_SPACE
@@ -207,7 +209,20 @@ module CONTROL_
     integer :: CI_SCI_CORE_SPACE
     integer :: CI_SCI_TARGET_SPACE
     integer :: CI_SCI_BUFFER_FACTOR
-
+    logical :: CI_UNBOUND_REFERENCE
+    integer :: CI_SCI_TARGET_GROWTH_FACTOR
+    integer :: CI_SCI_TARGET_GROWTH_STEPS
+    integer :: CI_SCI_REFINEMENT_STEPS
+    real(8) :: CISCI_HEAT_BATH_THRESHOLD(2) 
+    logical :: CI_MCSCF
+    logical :: CI_ONE_REDUCED_DENSITY_MATRIX
+    logical :: CI_TWO_REDUCED_DENSITY_MATRIX
+    integer :: CI_MCSCF_MAX_ITER
+    real(8) :: CI_MCSCF_DAMPING_FACTOR_NR
+    logical :: CI_SCI_PT2_CORRECTION
+    logical :: CI_SCI_SAVE_TARGET_CONFIGURATIONS
+    logical :: CI_SCI_LOAD_TARGET_CONFIGURATIONS
+    integer :: CI_SCI_PT2_NUMBER_OF_BATCHES
     !!***************************************************************************
     !! Non-orthogonal CI
     !!
@@ -438,6 +453,7 @@ module CONTROL_
   logical :: LowdinParameters_hartreeProductGuess
   logical :: LowdinParameters_readCoefficients
   logical :: LowdinParameters_readFchk
+  logical :: LowdinParameters_readNaturalOrbitals
   logical :: LowdinParameters_writeCoefficientsInBinary
   logical :: LowdinParameters_readCoefficientsInBinary
   logical :: LowdinParameters_readEigenvalues
@@ -538,10 +554,11 @@ module CONTROL_
   !! CISD - FCI
   !!
   character(20) :: LowdinParameters_configurationInteractionLevel
-  integer :: LowdinParameters_numberOfCIStates
+  character(20) :: LowdinParameters_CIselectiveMethod
+  integer :: LowdinParameters_CInumberOfStates
   character(20) :: LowdinParameters_CIdiagonalizationMethod
   character(20) :: LowdinParameters_CIPrintEigenVectorsFormat
-  character(20) :: LowdinParameters_CIdiagonalDressedShift
+  character(20) :: LowdinParameters_CIdressingShift
   real(8) :: LowdinParameters_CIPrintThreshold
   integer :: LowdinParameters_CIactiveSpace
   integer :: LowdinParameters_CIstatesToPrint
@@ -559,7 +576,20 @@ module CONTROL_
   integer :: LowdinParameters_CISCICoreSpace
   integer :: LowdinParameters_CISCITargetSpace
   integer :: LowdinParameters_CISCIBufferFactor
-
+  logical :: LowdinParameters_CIunboundReference 
+  integer :: LowdinParameters_CISCITargetGrowthFactor
+  integer :: LowdinParameters_CISCITargetGrowthSteps
+  integer :: LowdinParameters_CISCIRefinementSteps
+  real(8) :: LowdinParameters_CISCIHeatBathThreshold(2)
+  logical :: LowdinParameters_CIMCSCF 
+  logical :: LowdinParameters_CIOneReducedDensityMatrix
+  logical :: LowdinParameters_CITwoReducedDensityMatrix
+  integer :: LowdinParameters_CIMCSCFMaxIter
+  real(8) :: LowdinParameters_CIMCSCFDampingFactorNR
+  logical :: LowdinParameters_CISCIPT2Correction
+  logical :: LowdinParameters_CISCIsaveTargetConfigurations
+  logical :: LowdinParameters_CISCIloadTargetConfigurations
+  integer :: LowdinParameters_CISCIPT2NumberOfBatches
   !!***************************************************************************
   !! Non-orthogonal CI
   !!
@@ -784,6 +814,7 @@ module CONTROL_
     LowdinParameters_noSCF, &
     LowdinParameters_readCoefficients, &
     LowdinParameters_readFchk, &
+    LowdinParameters_readNaturalOrbitals, &
     LowdinParameters_readCoefficientsInBinary, &
     LowdinParameters_writeCoefficientsInBinary, &
     LowdinParameters_readEigenvalues, &
@@ -876,9 +907,10 @@ module CONTROL_
     !! CISD - FCI
     !!
     LowdinParameters_configurationInteractionLevel, &
-    LowdinParameters_numberOfCIStates, &
+    LowdinParameters_CIselectiveMethod, &
+    LowdinParameters_CInumberOfStates, &
     LowdinParameters_CIdiagonalizationMethod, &
-    LowdinParameters_CIdiagonalDressedShift, &
+    LowdinParameters_CIdressingShift, &
     LowdinParameters_CIactiveSpace, &
     LowdinParameters_CIstatesToPrint, &
     LowdinParameters_CImaxNCV, &
@@ -897,6 +929,20 @@ module CONTROL_
     LowdinParameters_CISCICoreSpace, &
     LowdinParameters_CISCITargetSpace, &
     LowdinParameters_CISCIBufferFactor, &
+    LowdinParameters_CIunboundReference, &
+    LowdinParameters_CISCITargetGrowthFactor, &
+    LowdinParameters_CISCITargetGrowthSteps, &
+    LowdinParameters_CISCIRefinementSteps, &
+    LowdinParameters_CISCIHeatBathThreshold, &
+    LowdinParameters_CIMCSCF, &
+    LowdinParameters_CIOneReducedDensityMatrix, &
+    LowdinParameters_CITwoReducedDensityMatrix, &
+    LowdinParameters_CIMCSCFMaxIter, &
+    LowdinParameters_CIMCSCFDampingFactorNR, &
+    LowdinParameters_CISCIPT2Correction, &
+    LowdinParameters_CISCIsaveTargetConfigurations, &
+    LowdinParameters_CISCIloadTargetConfigurations, &
+    LowdinParameters_CISCIPT2numberOfBatches, &
     !!***************************************************************************
     !! Non-orthogonal CI
     !!
@@ -1135,6 +1181,7 @@ contains
     LowdinParameters_hartreeProductGuess = .false.
     LowdinParameters_readCoefficients = .true.
     LowdinParameters_readFchk = .false.
+    LowdinParameters_readNaturalOrbitals = .false.
     LowdinParameters_writeCoefficientsInBinary = .true.
     LowdinParameters_readEigenvalues = .false.
     LowdinParameters_readEigenvaluesInBinary = .true.
@@ -1236,9 +1283,10 @@ contains
     !! CISD - FCI
     !!
     LowdinParameters_configurationInteractionLevel = "NONE"
-    LowdinParameters_numberOfCIStates = 1
+    LowdinParameters_CIselectiveMethod = "NONE"
+    LowdinParameters_CInumberOfStates = 1
     LowdinParameters_CIdiagonalizationMethod = "DSYEVR"
-    LowdinParameters_CIdiagonalDressedShift = "NONE"
+    LowdinParameters_CIdressingShift = "NONE"
     LowdinParameters_CIactiveSpace = 0 !! Full
     LowdinParameters_CIstatesToPrint = 1
     LowdinParameters_CImaxNCV = 30
@@ -1255,7 +1303,21 @@ contains
     LowdinParameters_CIPrintEigenVectorsFormat = "OCCUPIED"
     LowdinParameters_CIPrintThreshold = 1E-1
     LowdinParameters_CISCIBufferFactor = 8
-
+    LowdinParameters_CIunboundReference = .false.
+    LowdinParameters_CISCITargetGrowthFactor = 2
+    LowdinParameters_CISCITargetGrowthSteps = 5
+    LowdinParameters_CISCIRefinementSteps = 2
+    LowdinParameters_CISCIHeatBathThreshold(1) = 1.0E-3
+    LowdinParameters_CISCIHeatBathThreshold(2) = 1.0E-6
+    LowdinParameters_CIMCSCF = .false.
+    LowdinParameters_CIOneReducedDensityMatrix = .false.
+    LowdinParameters_CITwoReducedDensityMatrix = .false.
+    LowdinParameters_CIMCSCFMaxIter = 20
+    LowdinParameters_CIMCSCFDampingFactorNR = 0.50_8
+    LowdinParameters_CISCIPT2Correction = .false.
+    LowdinParameters_CISCIsaveTargetConfigurations = .false.
+    LowdinParameters_CISCIloadTargetConfigurations = .false.
+    LowdinParameters_CISCIPT2numberOfBatches = 1
     !!***************************************************************************
     !! Non-orthogonal CI
     !!
@@ -1485,6 +1547,7 @@ contains
     CONTROL_instance%HARTREE_PRODUCT_GUESS = .false.
     CONTROL_instance%READ_COEFFICIENTS = .true.
     CONTROL_instance%READ_FCHK = .false.
+    CONTROL_instance%READ_NATURAL_ORBITALS=.false.
     CONTROL_instance%WRITE_COEFFICIENTS_IN_BINARY = .true.
     CONTROL_instance%NO_SCF = .false.
     CONTROL_instance%FINITE_MASS_CORRECTION = .false.
@@ -1582,9 +1645,10 @@ contains
     !! CISD - FCI
     !!
     CONTROL_instance%CONFIGURATION_INTERACTION_LEVEL = "NONE"
-    CONTROL_instance%NUMBER_OF_CI_STATES = 1
+    CONTROL_instance%CI_SELECTIVE_METHOD = "NONE"
+    CONTROL_instance%CI_NUMBER_OF_STATES = 1
     CONTROL_instance%CI_DIAGONALIZATION_METHOD = "DSYEVR"
-    CONTROL_instance%CI_DIAGONAL_DRESSED_SHIFT = "NONE"
+    CONTROL_instance%CI_DRESSING_SHIFT = "NONE"
     CONTROL_instance%CI_ACTIVE_SPACE = 0 !! Full
     CONTROL_instance%CI_STATES_TO_PRINT = 1
     CONTROL_instance%CI_MAX_NCV = 30
@@ -1603,7 +1667,21 @@ contains
     CONTROL_instance%CI_SCI_CORE_SPACE = 100
     CONTROL_instance%CI_SCI_TARGET_SPACE = 10000
     CONTROL_instance%CI_SCI_BUFFER_FACTOR = 8
-
+    CONTROL_instance%CI_UNBOUND_REFERENCE = .FALSE.
+    CONTROL_instance%CI_SCI_TARGET_GROWTH_FACTOR = 2
+    CONTROL_instance%CI_SCI_TARGET_GROWTH_STEPS = 5
+    CONTROL_instance%CI_SCI_REFINEMENT_STEPS = 2
+    CONTROL_instance%CISCI_HEAT_BATH_THRESHOLD(1) = 1.0E-3
+    CONTROL_instance%CISCI_HEAT_BATH_THRESHOLD(2) = 1.0E-6
+    CONTROL_instance%CI_MCSCF = .FALSE.
+    CONTROL_instance%CI_ONE_REDUCED_DENSITY_MATRIX = .FALSE.
+    CONTROL_instance%CI_TWO_REDUCED_DENSITY_MATRIX = .FALSE.
+    CONTROL_instance%CI_MCSCF_MAX_ITER = 20
+    CONTROL_instance%CI_MCSCF_DAMPING_FACTOR_NR = 0.50_8
+    CONTROL_instance%CI_SCI_PT2_CORRECTION = .false.
+    CONTROL_instance%CI_SCI_SAVE_TARGET_CONFIGURATIONS = .false.
+    CONTROL_instance%CI_SCI_LOAD_TARGET_CONFIGURATIONS = .false.
+    CONTROL_instance%CI_SCI_PT2_NUMBER_OF_BATCHES = 1
     !!***************************************************************************
     !! Non-orthogonal CI
     !!
@@ -1879,6 +1957,7 @@ contains
     CONTROL_instance%HARTREE_PRODUCT_GUESS = LowdinParameters_hartreeProductGuess
     CONTROL_instance%READ_COEFFICIENTS = LowdinParameters_readCoefficients
     CONTROL_instance%READ_FCHK = LowdinParameters_readFchk
+    CONTROL_instance%READ_NATURAL_ORBITALS = LowdinParameters_readNaturalOrbitals
     CONTROL_instance%WRITE_COEFFICIENTS_IN_BINARY = LowdinParameters_writeCoefficientsInBinary
     CONTROL_instance%READ_EIGENVALUES = LowdinParameters_readEigenvalues
     CONTROL_instance%READ_EIGENVALUES_IN_BINARY = LowdinParameters_readEigenvaluesInBinary
@@ -1978,13 +2057,14 @@ contains
     !! CISD - FCI
     !!
     CONTROL_instance%CONFIGURATION_INTERACTION_LEVEL = LowdinParameters_configurationInteractionLevel
-    CONTROL_instance%NUMBER_OF_CI_STATES = LowdinParameters_numberOfCIStates
+    CONTROL_instance%CI_SELECTIVE_METHOD = LowdinParameters_CIselectiveMethod 
+    CONTROL_instance%CI_NUMBER_OF_STATES = LowdinParameters_CInumberOfStates
     CONTROL_instance%CI_DIAGONALIZATION_METHOD = LowdinParameters_CIdiagonalizationMethod
-    CONTROL_instance%CI_DIAGONAL_DRESSED_SHIFT = LowdinParameters_CIdiagonalDressedShift
+    CONTROL_instance%CI_DRESSING_SHIFT = LowdinParameters_CIdressingShift
     CONTROL_instance%CI_ACTIVE_SPACE = LowdinParameters_CIactiveSpace
     CONTROL_instance%CI_STATES_TO_PRINT = LowdinParameters_CIstatesToPrint
-    if (CONTROL_instance%CI_STATES_TO_PRINT .gt. CONTROL_instance%NUMBER_OF_CI_STATES) &
-      CONTROL_instance%NUMBER_OF_CI_STATES = CONTROL_instance%CI_STATES_TO_PRINT
+    if (CONTROL_instance%CI_STATES_TO_PRINT .gt. CONTROL_instance%CI_NUMBER_OF_STATES) &
+      CONTROL_instance%CI_NUMBER_OF_STATES = CONTROL_instance%CI_STATES_TO_PRINT
     CONTROL_instance%CI_MAX_NCV = LowdinParameters_CImaxNCV
     CONTROL_instance%CI_SIZE_OF_GUESS_MATRIX = LowdinParameters_CIsizeOfGuessMatrix
     CONTROL_instance%CI_STACK_SIZE = LowdinParameters_CIstackSize
@@ -2001,7 +2081,20 @@ contains
     CONTROL_instance%CI_SCI_CORE_SPACE = LowdinParameters_CISCICoreSpace
     CONTROL_instance%CI_SCI_TARGET_SPACE = LowdinParameters_CISCITargetSpace
     CONTROL_instance%CI_SCI_BUFFER_FACTOR = LowdinParameters_CISCIBufferFactor
-
+    CONTROL_instance%CI_UNBOUND_REFERENCE = LowdinParameters_CIunboundReference
+    CONTROL_instance%CI_SCI_TARGET_GROWTH_FACTOR = LowdinParameters_CISCITargetGrowthFactor
+    CONTROL_instance%CI_SCI_TARGET_GROWTH_STEPS = LowdinParameters_CISCITargetGrowthSteps
+    CONTROL_instance%CI_SCI_REFINEMENT_STEPS = LowdinParameters_CISCIRefinementSteps
+    CONTROL_instance%CISCI_HEAT_BATH_THRESHOLD = LowdinParameters_CISCIHeatBathThreshold
+    CONTROL_instance%CI_MCSCF = LowdinParameters_CIMCSCF 
+    CONTROL_instance%CI_ONE_REDUCED_DENSITY_MATRIX = LowdinParameters_CIOneReducedDensityMatrix
+    CONTROL_instance%CI_TWO_REDUCED_DENSITY_MATRIX = LowdinParameters_CITwoReducedDensityMatrix
+    CONTROL_instance%CI_MCSCF_MAX_ITER = LowdinParameters_CIMCSCFMaxIter 
+    CONTROL_instance%CI_MCSCF_DAMPING_FACTOR_NR = LowdinParameters_CIMCSCFDampingFactorNR 
+    CONTROL_instance%CI_SCI_PT2_CORRECTION = LowdinParameters_CISCIPT2Correction
+    CONTROL_instance%CI_SCI_SAVE_TARGET_CONFIGURATIONS = LowdinParameters_CISCIsaveTargetConfigurations 
+    CONTROL_instance%CI_SCI_LOAD_TARGET_CONFIGURATIONS = LowdinParameters_CISCIloadTargetConfigurations
+    CONTROL_instance%CI_SCI_PT2_NUMBER_OF_BATCHES = LowdinParameters_CISCIPT2numberOfBatches
     !!***************************************************************************
     !! Non-orthogonal CI
     !!
@@ -2239,7 +2332,6 @@ contains
     LowdinParameters_exchangeOrbitalsInSCF = CONTROL_instance%EXCHANGE_ORBITALS_IN_SCF
     LowdinParameters_forceClosedShell = CONTROL_instance%FORCE_CLOSED_SHELL
     LowdinParameters_debugScfs = CONTROL_instance%DEBUG_SCFS
-
     LowdinParameters_scfGhostSpecies = CONTROL_instance%SCF_GHOST_SPECIES
 
     !!*****************************************************
@@ -2251,6 +2343,7 @@ contains
     LowdinParameters_hartreeProductGuess = CONTROL_instance%HARTREE_PRODUCT_GUESS
     LowdinParameters_readCoefficients = CONTROL_instance%READ_COEFFICIENTS
     LowdinParameters_readFchk = CONTROL_instance%READ_FCHK
+    LowdinParameters_readNaturalOrbitals = CONTROL_instance%READ_NATURAL_ORBITALS
     LowdinParameters_writeCoefficientsInBinary = CONTROL_instance%WRITE_COEFFICIENTS_IN_BINARY
     LowdinParameters_readEigenvalues = CONTROL_instance%READ_EIGENVALUES
     LowdinParameters_readEigenvaluesInBinary = CONTROL_instance%READ_EIGENVALUES_IN_BINARY
@@ -2356,10 +2449,10 @@ contains
     !! CISD - FCI
     !!
     LowdinParameters_configurationInteractionLevel = CONTROL_instance%CONFIGURATION_INTERACTION_LEVEL
-    LowdinParameters_numberOfCIStates = CONTROL_instance%NUMBER_OF_CI_STATES
+    LowdinParameters_CIselectiveMethod = CONTROL_instance%CI_SELECTIVE_METHOD 
+    LowdinParameters_CInumberOfStates = CONTROL_instance%CI_NUMBER_OF_STATES
     LowdinParameters_CIdiagonalizationMethod = CONTROL_instance%CI_DIAGONALIZATION_METHOD
-    LowdinParameters_CIdiagonalDressedShift = CONTROL_instance%CI_DIAGONAL_DRESSED_SHIFT
-
+    LowdinParameters_CIdressingShift = CONTROL_instance%CI_DRESSING_SHIFT
     LowdinParameters_CIactiveSpace = CONTROL_instance%CI_ACTIVE_SPACE
     LowdinParameters_CIstatesToPrint = CONTROL_instance%CI_STATES_TO_PRINT
     LowdinParameters_CImaxNCV = CONTROL_instance%CI_MAX_NCV
@@ -2374,7 +2467,20 @@ contains
     LowdinParameters_CISCICoreSpace = CONTROL_instance%CI_SCI_CORE_SPACE
     LowdinParameters_CISCITargetSpace = CONTROL_instance%CI_SCI_TARGET_SPACE
     LowdinParameters_CISCIBufferFactor = CONTROL_instance%CI_SCI_BUFFER_FACTOR
-
+    LowdinParameters_CIunboundReference = CONTROL_instance%CI_UNBOUND_REFERENCE 
+    LowdinParameters_CISCITargetGrowthFactor = CONTROL_instance%CI_SCI_TARGET_GROWTH_FACTOR
+    LowdinParameters_CISCITargetGrowthSteps = CONTROL_instance%CI_SCI_TARGET_GROWTH_STEPS
+    LowdinParameters_CISCIRefinementSteps = CONTROL_instance%CI_SCI_REFINEMENT_STEPS
+    LowdinParameters_CISCIHeatBathThreshold = CONTROL_instance%CISCI_HEAT_BATH_THRESHOLD 
+    LowdinParameters_CIMCSCF = CONTROL_instance%CI_MCSCF
+    LowdinParameters_CIOneReducedDensityMatrix = CONTROL_instance%CI_ONE_REDUCED_DENSITY_MATRIX
+    LowdinParameters_CITwoReducedDensityMatrix = CONTROL_instance%CI_TWO_REDUCED_DENSITY_MATRIX
+    LowdinParameters_CIMCSCFMaxIter = CONTROL_instance%CI_MCSCF_MAX_ITER 
+    LowdinParameters_CIMCSCFDampingFactorNR = CONTROL_instance%CI_MCSCF_DAMPING_FACTOR_NR
+    LowdinParameters_CISCIPT2Correction = CONTROL_instance%CI_SCI_PT2_CORRECTION 
+    LowdinParameters_CISCIsaveTargetConfigurations = CONTROL_instance%CI_SCI_SAVE_TARGET_CONFIGURATIONS 
+    LowdinParameters_CISCIloadTargetConfigurations = CONTROL_instance%CI_SCI_LOAD_TARGET_CONFIGURATIONS 
+    LowdinParameters_CISCIPT2numberOfBatches = CONTROL_instance%CI_SCI_PT2_NUMBER_OF_BATCHES 
     !!***************************************************************************
     !! Non-orthogonal CI
     !!
@@ -2632,6 +2738,22 @@ contains
       ! CONTROL_instance%NONELECTRONIC_ENERGY_TOLERANCE = 1E-08
 
     end if
+
+    if(CONTROL_instance%CI_SELECTIVE_METHOD /= "NONE" ) then
+
+      if(CONTROL_instance%CONFIGURATION_INTERACTION_LEVEL == "NONE" ) CONTROL_instance%CONFIGURATION_INTERACTION_LEVEL = "FCI" 
+      write (*,"(T10,A,A)") "CONFIGURATION INTERACTION LEVEL:  ", CONTROL_instance%CONFIGURATION_INTERACTION_LEVEL
+      write (*,"(T10,A,A)") "SELECTIVE CONFIGURATION INTERACTION NETHOD:  ", CONTROL_instance%CI_SELECTIVE_METHOD
+    endif
+
+    if ( CONTROL_instance%CI_MCSCF ) then
+      CONTROL_instance%CI_ONE_REDUCED_DENSITY_MATRIX = .TRUE.
+      CONTROL_instance%CI_TWO_REDUCED_DENSITY_MATRIX = .TRUE.
+    endif
+
+    if ( CONTROL_instance%CI_NATURAL_ORBITALS .or. CONTROL_instance%CI_STATES_TO_PRINT > 0 ) then
+      CONTROL_instance%CI_ONE_REDUCED_DENSITY_MATRIX = .TRUE.
+    endif
 
     !!***************************************************************************
     !! Non-orthogonal CI

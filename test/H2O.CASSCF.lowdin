@@ -1,0 +1,39 @@
+GEOMETRY
+	e-[O]	3-21g	0.000000	0.000000	-0.066575
+	e-[H]	3-21g  	0.000000	0.754175	0.528381
+	e-[H]	3-21g	0.000001	-0.754175	0.528381
+	O	dirac	0.000000	0.000000	-0.066575
+	H_1	dirac	0.000000	0.754175	0.528381	
+	H_1	dirac	0.000001	-0.754175	0.528381  
+END GEOMETRY
+
+TASKS
+	method = "UHF"
+	configurationInteractionLevel = "FCI"
+END TASKS
+
+CONTROL
+	readCoefficients = F
+	integralsTransformationMethod = "C"
+	CIPrintThreshold = 5e-2
+	HFprintEigenVectors = "ALL"
+	CInumberOfStates = 1	
+	CIdiagonalizationMethod = "JADAMILU"
+	CIselectiveMethod = "ASCI"
+	CISCIPT2Correction = False
+	CISCICoreSpace = 20
+	CISCITargetSpace = 100
+	CISCITargetGrowthFactor = 2
+	CISCITargetGrowthSteps = 2
+	CISCIRefinementSteps = 0
+	CISCIBufferFactor = 8
+	CIMatVecTolerance = 1e-12
+	CIMCSCF = T
+	CIMCSCFDampingFactorNR = 0.5
+	CIMCSCFMaxIter = 20
+END CONTROL
+
+INPUT_CI
+	species="E-ALPHA" core=3 active=4
+	species="E-BETA" core=3 active=4
+END INPUT_CI

@@ -6,26 +6,33 @@ END GEOMETRY
 
 TASKS
 	method = "UHF"
-	configurationInteractionLevel ="SCI"
-	!configurationInteractionLevel ="CISD"
+	configurationInteractionLevel ="FCI"
 END TASKS
 
 CONTROL
-	readCoefficients=F
-	numberOfCIstates=1	
-	CINaturalOrbitals=T
+	readCoefficients = F
+	buildTwoParticlesMatrixForOneParticle = T
+	HFprintEigenVectors = "ALL"
+	CInumberOfStates = 1	
+	CINaturalOrbitals = T
 	CIStatesToPrint = 1
-	CIdiagonalizationMethod = "JADAMILU"
+	CIPrintThreshold = 5e-2
 	!CIPrintEigenVectorsFormat = "NONE"
 	!CIPrintEigenVectorsFormat = "OCCUPIED"
 	!CIPrintEigenVectorsFormat = "ORBITALS"
-	!CIPrintThreshold = 5e-2
-	buildTwoParticlesMatrixForOneParticle=T
-	CISCICoreSpace = 100
-	CISCITargetSpace = 250
-	CISCIBufferFactor = 8
+	CIdiagonalizationMethod = "JADAMILU"
 	CIMatVecTolerance = 1e-10
-	HFprintEigenVectors = "ALL"
+	CIselectiveMethod = "ASCI"
+	CISCIPT2Correction = True
+	CISCIPT2numberOfBatches = 4
+	CISCICoreSpace = 20
+	CISCITargetSpace = 20
+	CISCITargetGrowthFactor = 2
+	CISCITargetGrowthSteps = 4
+	CISCIRefinementSteps = 0
+	CISCIBufferFactor = 16
+	!CISCIloadTargetConfigurations = T
+	CISCIsaveTargetConfigurations = T
 END CONTROL
 
 INPUT_CI
@@ -34,3 +41,4 @@ INPUT_CI
 	species="E+" core=0 active=0
 END INPUT_CI
 
+! This test requires to load the .vec (HF) and .target files from a previous SCI calculation

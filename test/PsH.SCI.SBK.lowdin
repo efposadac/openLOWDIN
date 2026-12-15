@@ -1,0 +1,41 @@
+GEOMETRY
+	e-(H)   SHARON-E-6S2P 	0.00	0.00 	0.00 addParticles=1 
+	H	dirac			0.00	0.00 	0.00
+	e+	SHARON-E+6S2P	0.00	0.00	0.00
+END GEOMETRY
+
+TASKS
+	method = "UHF"
+	configurationInteractionLevel ="FCI"
+END TASKS
+
+CONTROL
+	readCoefficients = F
+	buildTwoParticlesMatrixForOneParticle = T
+	HFprintEigenVectors = "ALL"
+	CInumberOfStates = 1	
+	CINaturalOrbitals = T
+	CIStatesToPrint = 1
+	CIPrintThreshold = 5e-2
+	!CIPrintEigenVectorsFormat = "NONE"
+	!CIPrintEigenVectorsFormat = "OCCUPIED"
+	!CIPrintEigenVectorsFormat = "ORBITALS"
+	CIdiagonalizationMethod = "JADAMILU"
+	CIMatVecTolerance = 1e-10
+	CIselectiveMethod = "ASCI"
+	CIdressingShift = "SCI"
+	CISCIPT2Correction = False
+	CISCICoreSpace = 20
+	CISCITargetSpace = 20
+	CISCITargetGrowthFactor = 2
+	CISCITargetGrowthSteps = 4
+	CISCIRefinementSteps = 0
+	CISCIBufferFactor = 16
+END CONTROL
+
+INPUT_CI
+	species="E-ALPHA" core=0 active=0
+	species="E-BETA" core=0 active=0
+	species="E+" core=0 active=0
+END INPUT_CI
+
