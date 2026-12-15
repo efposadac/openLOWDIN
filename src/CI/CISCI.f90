@@ -910,9 +910,9 @@ contains
 
     implicit none
     type(Vector), intent(in) :: diagonal
+    integer(8), intent(in) :: SCICoreSpaceSize
     real(8), intent(in) :: coefficientCore ( SCICoreSpaceSize )
     type(IMatrix1), intent(in) :: confCore(:)
-    integer(8), intent(in) :: SCICoreSpaceSize
     real(8), intent(in) :: oldEnergy
     real(8) :: CIEnergy
     integer(8) :: i, j, ia, ib, ii, jj, iii, jjj
@@ -1446,9 +1446,9 @@ contains
   subroutine CISCI_core_amplitudes_PT ( coefficientCore, confCore, SCICoreSpaceSize, oldEnergy, W, use_dressed_shift, reset_buffer )
 
     implicit none
+    integer(8), intent(in) :: SCICoreSpaceSize
     real(8), intent(in) :: coefficientCore ( SCICoreSpaceSize )
     type(IMatrix1), intent(in), contiguous :: confCore(:)
-    integer(8), intent(in) :: SCICoreSpaceSize
     real(8), intent(in) :: oldEnergy
     real(8), intent(inout), optional :: W( SCICoreSpaceSize )
     logical, intent(in) :: use_dressed_shift 
@@ -2370,9 +2370,9 @@ contains
   subroutine CISCI_compute_PT_orbitalBlock ( coefficientCore, confCore, SCICoreSpaceSize, oldEnergy, use_dressed_shift, W )
 
     implicit none
+    integer(8), intent(in) :: SCICoreSpaceSize
     real(8), intent(in) :: coefficientCore ( SCICoreSpaceSize )
     type(IMatrix1), intent(in) :: confCore(:)
-    integer(8), intent(in) :: SCICoreSpaceSize
     real(8), intent(in) :: oldEnergy
     logical, intent(in) :: use_dressed_shift 
     real(8), intent(inout), optional :: W( SCICoreSpaceSize )
@@ -3150,9 +3150,9 @@ contains
   subroutine CISCI_compute_PT_tripleConstraints ( coefficientCore, confCore, SCICoreSpaceSize, oldEnergy, use_dressed_shift, W )
 
     implicit none
+    integer(8), intent(in) :: SCICoreSpaceSize
     real(8), intent(in) :: coefficientCore ( SCICoreSpaceSize )
     type(IMatrix1), intent(in) :: confCore(:)
-    integer(8), intent(in) :: SCICoreSpaceSize
     real(8), intent(in) :: oldEnergy
     logical, intent(in) :: use_dressed_shift 
     real(8), intent(inout), optional :: W( SCICoreSpaceSize )
@@ -3917,10 +3917,10 @@ contains
   !! compute the estimated amplitude to form the target space from the core space
   subroutine CISCI_compute_PT_tripleLoop ( diagonalTarget,  coefficientCore, confCore, SCICoreSpaceSize, oldEnergy, eigenVectors )
     implicit none
+    integer(8), intent(in) :: SCICoreSpaceSize
     type(Vector), intent(in) :: diagonalTarget
     real(8), intent(in) :: coefficientCore ( SCICoreSpaceSize )
     type(IMatrix1), intent(in) :: confCore(:)
-    integer(8), intent(in) :: SCICoreSpaceSize
     real(8), intent(in) :: oldEnergy
     type(matrix), intent(in) :: eigenVectors
     real(8) :: CIEnergy, auxCIenergy
@@ -6956,10 +6956,10 @@ contains
   subroutine CISCI_heatBathGenerate (  diagonal, coefficientCore, confCore, SCICoreSpaceSize, oldEnergy, mode )
 
     implicit none
+    integer(8), intent(in) :: SCICoreSpaceSize
     type(Vector), intent(in) :: diagonal
     real(8), intent(in) :: coefficientCore ( SCICoreSpaceSize )
     type(IMatrix1), intent(in) :: confCore(:)
-    integer(8), intent(in) :: SCICoreSpaceSize
     real(8), intent(in) :: oldEnergy
     integer, intent(in) :: mode
     real(8) :: CIEnergy
