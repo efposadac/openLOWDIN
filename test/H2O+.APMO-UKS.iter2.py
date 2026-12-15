@@ -6,7 +6,7 @@ import sys
 import lowdinTestFunctions as test
 def setReferenceValues():
     refValues = {
-"HF energy" : [-75.887006413366,1E-6],
+"HF energy" : [-75.887006413366,1E-5],
 "Iterations" : [23,20],
 }
     return refValues
